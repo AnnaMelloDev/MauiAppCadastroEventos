@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             x:Class="MauiAppCadastroEventos.Views.CadastroEvento"
+             Title="Novo Evento"
+             BackgroundColor="#121212"> <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25">
+            <Label Text="Cadastro de Eventos" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#D1C4E9" />
+
+            <Border StrokeShape="RoundRectangle 20" Stroke="#7E57C2" StrokeThickness="2" Padding="25" BackgroundColor="#1E1E1E">
+                <VerticalStackLayout Spacing="15">
+                    
+                    <Label Text="Nome do Evento:" FontAttributes="Bold" TextColor="#E0E0E0" />
+                    <Entry x:Name="ent_nome" Placeholder="Ex: Tech Summit 2024" TextColor="White" PlaceholderColor="#757575" BackgroundColor="#2C2C2C"/>
+
+                    <Label Text="Local:" FontAttributes="Bold" TextColor="#E0E0E0" />
+                    <Entry x:Name="ent_local" Placeholder="Ex: Centro de Convenções" TextColor="White" PlaceholderColor="#757575" BackgroundColor="#2C2C2C"/>
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                        <VerticalStackLayout Grid.Column="0" Spacing="5">
+                            <Label Text="Data de Início:" FontAttributes="Bold" TextColor="#E0E0E0" />
+                            <DatePicker x:Name="dtp_inicio" Format="dd/MM/yyyy" MinimumDate="{x:Static sys:DateTime.Now}" TextColor="White" BackgroundColor="#2C2C2C"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="5">
+                            <Label Text="Data de Término:" FontAttributes="Bold" TextColor="#E0E0E0" />
+                            <DatePicker x:Name="dtp_termino" Format="dd/MM/yyyy" MinimumDate="{x:Static sys:DateTime.Now}" TextColor="White" BackgroundColor="#2C2C2C"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="Número de Participantes:" FontAttributes="Bold" TextColor="#E0E0E0" />
+                    <HorizontalStackLayout Spacing="15">
+                        <Stepper x:Name="stp_participantes" Minimum="1" Maximum="1000" Value="1" BackgroundColor="#2C2C2C"/>
+                        <Label Text="{Binding Source={x:Reference stp_participantes}, Path=Value, StringFormat='{0:F0} pessoas'}" FontSize="18" VerticalOptions="Center" TextColor="#B39DDB" FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Custo por Participante:" FontAttributes="Bold" TextColor="#E0E0E0" />
+                    <Entry x:Name="ent_custo" Keyboard="Numeric" Placeholder="R$ 0,00" TextColor="White" PlaceholderColor="#757575" BackgroundColor="#2C2C2C"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Finalizar Cadastro" Clicked="Button_Clicked" BackgroundColor="#6200EA" TextColor="White" CornerRadius="25" FontAttributes="Bold" FontSize="18" HeightRequest="60"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

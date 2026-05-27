@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCadastroEventos.Views.ResumoEvento"
+             Title="Resumo do Evento"
+             BackgroundColor="#121212">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+            <Label Text="Confirmação do Evento" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#D1C4E9" />
+
+            <Border StrokeShape="RoundRectangle 20" Stroke="#7E57C2" StrokeThickness="2" Padding="30" BackgroundColor="#1E1E1E">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="{Binding Nome}" FontSize="24" FontAttributes="Bold" TextColor="#BB86FC" HorizontalOptions="Center" />
+                    
+                    <BoxView HeightRequest="1" Color="#7E57C2" Margin="0,5" />
+
+                    <Label Text="{Binding Local, StringFormat='Local: {0}'}" FontSize="18" TextColor="#E0E0E0" />
+                    <Label Text="{Binding DataInicio, StringFormat='Início: {0:dd/MM/yyyy}'}" FontSize="16" TextColor="#B0BEC5" />
+                    <Label Text="{Binding DataTermino, StringFormat='Término: {0:dd/MM/yyyy}'}" FontSize="16" TextColor="#B0BEC5" />
+                    
+                    <Label Text="{Binding DuracaoDias, StringFormat='Duração: {0} dias'}" FontSize="18" TextColor="#03DAC6" FontAttributes="Bold" />
+                    
+                    <Label Text="{Binding NumeroParticipantes, StringFormat='Participantes: {0}'}" FontSize="16" TextColor="#E0E0E0" />
+                    
+                    <BoxView HeightRequest="1" Color="#7E57C2" Margin="0,5" />
+
+                    <Label Text="Investimento Total:" FontSize="14" TextColor="#B39DDB" HorizontalOptions="Center"/>
+                    <Label Text="{Binding CustoTotal, StringFormat='{0:C}'}" FontSize="32" TextColor="#BB86FC" FontAttributes="Bold" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Voltar ao Cadastro" Clicked="Button_Clicked" BackgroundColor="#424242" TextColor="White" CornerRadius="25" FontAttributes="Bold" HeightRequest="50" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
